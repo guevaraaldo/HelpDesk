@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/API/" />
   <Folder Name="/Core/">
+    <Project Path="HelpDesk.Application/HelpDesk.Application.csproj" Id="a86af9dd-8369-4b99-b3b5-f9aa336bd26b" />
     <Project Path="HelpDesk.Domain/HelpDesk.Domain.csproj" />
   </Folder>
   <Folder Name="/Infrastructure/" />
