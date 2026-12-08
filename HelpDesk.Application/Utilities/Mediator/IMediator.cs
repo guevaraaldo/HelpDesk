@@ -2,6 +2,6 @@
 
 public interface IMediator
 {
-    Task<TResponse> Send<TResponse>(IRequest<TResponse> response);
-    Task Send(IRequest request);
+    Task<TResponse> Send<TResponse>(IRequest<TResponse> request, CancellationToken cancellationToken = default);
+    Task Send(IRequest request, CancellationToken cancellationToken = default);
 }

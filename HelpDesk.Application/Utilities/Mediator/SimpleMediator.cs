@@ -13,12 +13,11 @@ public class SimpleMediator : IMediator
         _serviceProvider = serviceProvider;
     }
 
-    public async Task<TResponse> Send<TResponse>(IRequest<TResponse> request)
+    public async Task<TResponse> Send<TResponse>(IRequest<TResponse> request, CancellationToken cancellationToken = default)
     {
-        await RealizeValidation(request);
+        await RealizeValidation(request, cancellationToken);
 
         var useCaseType = typeof(IRequestHandler<,>).MakeGenericType(request.GetType(), typeof(TResponse));
-
         var useCase = _serviceProvider.GetService(useCaseType);
 
         if (useCase is null)
@@ -26,16 +25,15 @@ public class SimpleMediator : IMediator
             throw new MediatorException($"No se encontró un handler para {request.GetType().Name}");
         }
 
-        var method = useCaseType.GetMethod("Handle");
-        return await (Task<TResponse>)method.Invoke(useCase, new object[] { request })!;
+        var method = useCaseType.GetMethod("Handle")!;
+        return await (Task<TResponse>)method.Invoke(useCase, new object[] { request, cancellationToken })!;
     }
 
-    public async Task Send(IRequest request)
+    public async Task Send(IRequest request, CancellationToken cancellationToken = default)
     {
-        await RealizeValidation(request);
+        await RealizeValidation(request, cancellationToken);
 
         var useCaseType = typeof(IRequestHandler<>).MakeGenericType(request.GetType());
-
         var useCase = _serviceProvider.GetService(useCaseType);
 
         if (useCase is null)
@@ -43,20 +41,19 @@ public class SimpleMediator : IMediator
             throw new MediatorException($"No se encontró un handler para {request.GetType().Name}");
         }
 
-        var method = useCaseType.GetMethod("Handle");
-        await (Task)method.Invoke(useCase, new object[] { request })!;
+        var method = useCaseType.GetMethod("Handle")!;
+        await (Task)method.Invoke(useCase, new object[] { request, cancellationToken })!;
     }
 
-    private async Task RealizeValidation(object request)
+    private async Task RealizeValidation(object request, CancellationToken cancellationToken)
     {
         var validatorType = typeof(IValidator<>).MakeGenericType(request.GetType());
         var validator = _serviceProvider.GetService(validatorType);
 
         if (validator is not null)
         {
-            //var validateMethod = validatorType.GetMethod("ValidateAsync");
             var validateMethod = validatorType.GetMethod("ValidateAsync", new[] { request.GetType(), typeof(CancellationToken) });
-            var validateTask = (Task)validateMethod!.Invoke(validator, new object[] { request, CancellationToken.None })!;
+            var validateTask = (Task)validateMethod!.Invoke(validator, new object[] { request, cancellationToken })!;
 
             await validateTask.ConfigureAwait(false);
 
