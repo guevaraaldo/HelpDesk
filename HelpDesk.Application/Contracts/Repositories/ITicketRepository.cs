@@ -9,4 +9,3 @@ public interface ITicketRepository
     Task<Ticket?> GetByIdWithDetailsAsync(Guid id, CancellationToken cancellationToken = default);
     Task AddAsync(Ticket ticket, CancellationToken cancellationToken = default);
 }
-}
