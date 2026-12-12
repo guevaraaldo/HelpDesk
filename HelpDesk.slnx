@@ -1,8 +1,11 @@
 <Solution>
   <Folder Name="/API/" />
   <Folder Name="/Core/">
+    <Project Path="HelpDesk.Application/HelpDesk.Application.csproj" Id="a86af9dd-8369-4b99-b3b5-f9aa336bd26b" />
     <Project Path="HelpDesk.Domain/HelpDesk.Domain.csproj" />
   </Folder>
-  <Folder Name="/Infrastructure/" />
+  <Folder Name="/Infrastructure/">
+    <Project Path="HelpDesk.Persistence/HelpDesk.Persistence.csproj" Id="b4f77ead-6954-4a09-bdd5-97cdf8d137e6" />
+  </Folder>
   <Folder Name="/Tests/" />
 </Solution>
